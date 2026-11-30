@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>批量注册 Muse 教程</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #fff; color: #111827; line-height: 1.6; }
+  header { max-width: 860px; margin: 0 auto; padding: 40px 20px 8px; text-align: center; }
+  header h1 { font-size: 26px; font-weight: 700; }
+  header p { color: #6b7280; font-size: 14px; margin-top: 8px; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px 20px 60px; }
+  figure { margin: 28px 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #e8eaed; cursor: zoom-in; }
+  figcaption { text-align: center; color: #6b7280; font-size: 13px; margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 100; align-items: center; justify-content: center; flex-direction: column; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 8px; }
+  .lightbox .bar { color: #fff; margin-top: 14px; font-size: 15px; display: flex; gap: 24px; align-items: center; }
+  .lightbox button { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+  .lightbox button:disabled { background: #4b5563; cursor: default; }
+  footer { text-align: center; color: #9ca3af; font-size: 12px; padding: 0 20px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>批量注册 Muse 教程</h1>
+  <p>来源：X @0xjackkk · 11月27日</p>
+</header>
+<main>
+  <figure><img src="images/01.jpg" alt="第 1 张" loading="lazy"><figcaption>第 1 张 / 共 7 张</figcaption></figure>
+  <figure><img src="images/02.jpg" alt="第 2 张" loading="lazy"><figcaption>第 2 张 / 共 7 张</figcaption></figure>
+  <figure><img src="images/03.jpg" alt="第 3 张" loading="lazy"><figcaption>第 3 张 / 共 7 张</figcaption></figure>
+  <figure><img src="images/04.jpg" alt="第 4 张" loading="lazy"><figcaption>第 4 张 / 共 7 张</figcaption></figure>
+  <figure><img src="images/05.jpg" alt="第 5 张" loading="lazy"><figcaption>第 5 张 / 共 7 张</figcaption></figure>
+  <figure><img src="images/06.jpg" alt="第 6 张" loading="lazy"><figcaption>第 6 张 / 共 7 张</figcaption></figure>
+  <figure><img src="images/07.jpg" alt="第 7 张" loading="lazy"><figcaption>第 7 张 / 共 7 张</figcaption></figure>
+</main>
+<div class="lightbox" id="lb">
+  <img id="lbImg" src="" alt="">
+  <div class="bar">
+    <button id="prevBtn">上一张</button>
+    <span id="counter">第 1 张 / 共 7 张</span>
+    <button id="nextBtn">下一张</button>
+    <button id="closeBtn">关闭</button>
+  </div>
+</div>
+<footer>截图合集 · 点击图片可放大查看</footer>
+<script>
+  const imgs = Array.from(document.querySelectorAll('main img'));
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(imgs.length - 1, i));
+    lbImg.src = imgs[cur].src;
+    counter.textContent = '第 ' + (cur + 1) + ' 张 / 共 ' + imgs.length + ' 张';
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === imgs.length - 1;
+  }
+  imgs.forEach((im, i) => im.addEventListener('click', () => { show(i); lb.classList.add('open'); }));
+  prevBtn.addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  nextBtn.addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  document.getElementById('closeBtn').addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lb.classList.remove('open');
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+</script>
+</body>
+</html>
